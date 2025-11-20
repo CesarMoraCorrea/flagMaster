@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    min-height: 100%;
+    font-family: Inter, system-ui, sans-serif;
+    background-color: #0b1220 !important;
+    background-image: radial-gradient(1200px 600px at 10% 10%, #0ea5e920, transparent), radial-gradient(800px 400px at 90% 20%, #22d3ee20, transparent);
+    color: #e5e7eb;
+  }
+  a { color: #e5e7eb; }
+}
+
+@layer components {
+  .container-page { max-width: 1024px; margin: 0 auto; padding: 24px; }
+  .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; box-shadow: 0 10px 30px rgba(2, 132, 199, 0.15); }
+  .btn { @apply inline-flex items-center justify-center px-4 py-2 rounded-md font-medium transition; background: linear-gradient(90deg, #0ea5e9, #22d3ee); color: #0b1220; }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.secondary { background: rgba(255,255,255,0.08); color: #e5e7eb; }
+  .btn.secondary:hover { background: rgba(255,255,255,0.12); }
+  .input { @apply w-full px-3 py-2 rounded-md outline-none; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #e5e7eb; }
+  .alert { @apply px-4 py-2 rounded-md text-center font-medium; }
+  .alert.success { background: linear-gradient(90deg, #16a34a, #22c55e); color: #0b1220; box-shadow: 0 8px 20px rgba(34,197,94,0.25); }
+  .alert.error { background: linear-gradient(90deg, #ef4444, #f97316); color: #0b1220; box-shadow: 0 8px 20px rgba(239,68,68,0.25); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; max-width: 640px; width: calc(100vw - 48px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+  .toast .inner { @apply px-4 py-2 rounded-md text-center font-medium; }
+  .toast.success .inner { background: linear-gradient(90deg, #16a34a, #22c55e); color: #0b1220; box-shadow: 0 8px 20px rgba(34,197,94,0.25); }
+  .toast.error .inner { background: linear-gradient(90deg, #ef4444, #f97316); color: #0b1220; box-shadow: 0 8px 20px rgba(239,68,68,0.25); }
+  .btn.option { width: 100%; max-width: 520px; min-width: 280px; height: 72px; padding: 0 16px; }
+  .btn-label { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; text-overflow: ellipsis; text-align: center; line-height: 1.25; }
+}
